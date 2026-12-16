@@ -1,0 +1,14 @@
+#pragma once
+
+#include <vector>
+
+#include "../Position/Position.h"
+
+class PositionManager
+{
+private:
+  std::vector<Position> positions;
+
+public:
+  //
+};
