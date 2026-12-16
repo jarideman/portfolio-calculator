@@ -15,7 +15,7 @@ bool AssetManager::addAsset(std::string name)
 
 bool AssetManager::removeAsset(std::string name)
 {
-  // TODO: Create this function
+  // TODO: Create this function.
   return true;
 }
 
