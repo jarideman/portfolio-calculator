@@ -9,7 +9,7 @@ enum PositionTypeEnum
 class Position
 {
 private:
-  int id = 1;
+  const int id;
   double entryPrice;
   double volume;
   PositionTypeEnum type;

@@ -6,7 +6,7 @@
 class Asset
 {
 private:
-  int id;
+  const int id;
   std::string name;
   std::vector<int> positionIds;
 
