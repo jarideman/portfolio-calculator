@@ -1,8 +1,9 @@
 #include "Asset.h"
 
 // Constructor(s)
-Asset::Asset(std::string name)
+Asset::Asset(int id, std::string name)
 {
+  this->id = id;
   this->name = name;
 }
 

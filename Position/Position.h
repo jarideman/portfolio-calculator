@@ -9,6 +9,7 @@ enum PositionTypeEnum
 class Position
 {
 private:
+  int id = 1;
   double entryPrice;
   double volume;
   PositionTypeEnum type;
@@ -16,7 +17,7 @@ private:
 
 public:
   // Constructor(s)
-  Position(int assetId, double entryPrice, double volume, PositionTypeEnum type);
+  Position(int id, double entryPrice, double volume, PositionTypeEnum type, int assetId);
 
   // Getters
   double getEntryPrice() const;

@@ -8,7 +8,9 @@ bool AssetManager::addAsset(std::string name)
     return false;
   }
 
-  assets.emplace_back(name);
+  assets.emplace_back(nextId, name);
+
+  nextId++;
 
   return true;
 }
