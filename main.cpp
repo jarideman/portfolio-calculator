@@ -16,11 +16,11 @@ int main()
 
   do
   {
-    std::cout << "Choose option:" << std::endl;
-    std::cout << "1. Add asset" << std::endl;
-    std::cout << "2. Remove asset" << std::endl;
-    std::cout << "3. View assets" << std::endl;
-    std::cout << "4. Exit" << std::endl;
+    std::cout << "Choose option:" << '\n';
+    std::cout << "1. Add asset" << '\n';
+    std::cout << "2. Remove asset" << '\n';
+    std::cout << "3. View assets" << '\n';
+    std::cout << "4. Exit" << '\n';
     std::cin >> option;
 
     switch (option)
@@ -39,15 +39,15 @@ int main()
 
     case 4:
       running = false;
-      std::cout << "Bye" << std::endl;
+      std::cout << "Bye" << '\n';
       break;
 
     default:
-      std::cout << "Enter a valid option." << std::endl;
+      std::cout << "Enter a valid option." << '\n';
       break;
     }
 
-    std::cout << std::endl;
+    std::cout << '\n';
   } while (running);
 
   return 0;
@@ -64,11 +64,11 @@ void addAsset()
 
   if (assetManager.addAsset(symbol))
   {
-    std::cout << "Symbol added" << std::endl;
+    std::cout << "Symbol added" << '\n';
   }
   else
   {
-    std::cout << "Symbol already exists" << std::endl;
+    std::cout << "Symbol already exists" << '\n';
   }
 }
 
@@ -83,12 +83,12 @@ void removeAsset()
 
   if (assetManager.removeAsset(symbol))
   {
-    std::cout << "Symbol removed" << std::endl;
+    std::cout << "Symbol removed" << '\n';
 
     return;
   }
 
-  std::cout << "Symbol doesnt exist" << std::endl;
+  std::cout << "Symbol doesnt exist" << '\n';
 }
 
 void showAssets()

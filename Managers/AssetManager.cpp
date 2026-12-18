@@ -19,10 +19,19 @@ bool AssetManager::addAsset(std::string name)
 
 bool AssetManager::removeAsset(std::string name)
 {
-  // positionManager.removeByAssetId(asset.id)
-  // TODO: Create this function.
+  for (const Asset &asset : assets)
+  {
+    if (asset.getName() == name)
+    {
+      positionManager.removeByAssetId(asset.getId());
 
-  return true;
+      // TODO: Create this function.
+
+      return true;
+    }
+  }
+
+  return false;
 }
 
 std::vector<Asset> AssetManager::getAll()
