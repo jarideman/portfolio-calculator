@@ -15,5 +15,7 @@ public:
   bool addAsset(std::string name);
   bool removeAsset(std::string name);
 
+  std::vector<Asset> getAll();
+
   bool symbolExists(std::string name) const;
 };

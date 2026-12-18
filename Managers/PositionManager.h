@@ -11,6 +11,5 @@ private:
   int nextId = 1;
 
 public:
-  std::vector<Position> getByIds(const std::vector<int> &ids);
   bool PositionManager::removeByAssetId(const int assetId);
 };

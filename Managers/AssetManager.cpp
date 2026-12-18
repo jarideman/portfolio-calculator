@@ -1,5 +1,4 @@
 #include "AssetManager.h"
-#include "../Helpers/helpers.h"
 #include "PositionManager.h"
 
 PositionManager positionManager;
@@ -24,6 +23,11 @@ bool AssetManager::removeAsset(std::string name)
   // TODO: Create this function.
 
   return true;
+}
+
+std::vector<Asset> AssetManager::getAll()
+{
+  return assets;
 }
 
 bool AssetManager::symbolExists(std::string name) const

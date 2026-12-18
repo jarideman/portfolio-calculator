@@ -47,10 +47,7 @@ int main()
       break;
     }
 
-    showAssets();
-
     std::cout << std::endl;
-
   } while (running);
 
   return 0;
@@ -96,8 +93,11 @@ void removeAsset()
 
 void showAssets()
 {
-  // for (auto &[symbol, asset] : assets)
-  // {
-  //   std::cout << asset.name << std::endl;
-  // }
+  std::vector<Asset> assets = assetManager.getAll();
+
+  for (const Asset &asset : assets)
+  {
+    std::cout << asset.getId() << " - "
+              << asset.getName() << '\n';
+  }
 }

@@ -7,6 +7,11 @@ Asset::Asset(int id, std::string name) : id(id)
 }
 
 // Getters
+int Asset::getId() const
+{
+  return id;
+}
+
 std::string Asset::getName() const
 {
   return name;

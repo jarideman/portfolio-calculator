@@ -15,6 +15,7 @@ public:
   Asset(int id, std::string name);
 
   // Getters
+  int getId() const;
   std::string getName() const;
   std::vector<int> getPositionIds();
 
