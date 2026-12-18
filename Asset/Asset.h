@@ -16,6 +16,7 @@ public:
 
   // Getters
   std::string getName() const;
+  std::vector<int> getPositionIds();
 
   // Setters
 };

@@ -1,5 +1,8 @@
 #include "AssetManager.h"
 #include "../Helpers/helpers.h"
+#include "PositionManager.h"
+
+PositionManager positionManager;
 
 bool AssetManager::addAsset(std::string name)
 {
@@ -17,7 +20,9 @@ bool AssetManager::addAsset(std::string name)
 
 bool AssetManager::removeAsset(std::string name)
 {
+  // positionManager.removeByAssetId(asset.id)
   // TODO: Create this function.
+
   return true;
 }
 
