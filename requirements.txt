@@ -1,7 +1,7 @@
 Omschrijving: Een C++ applicatie waarmee gebruikers hun portfolio kunnen beheren en de totale waarde en prestaties kunnen berekenen.
 
 Requirements:
-- [ ] Assets toevoegen
+- [x] Assets toevoegen
 - [ ] Assets verwijderen
 - [ ] Assetnaam, aankoopprijs en huidige prijs invoeren
 - [ ] Hoeveelheid per asset invoeren
@@ -11,3 +11,4 @@ Requirements:
 - [ ] Totale portfolio waarde berekenen
 - [ ] Totaal rendement berekenen
 - [ ] Portfolio verdeling in procenten berekenen
+- [ ] Export/import portfolio
