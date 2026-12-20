@@ -6,6 +6,7 @@
 AssetManager assetManager;
 
 void addAsset();
+void modifyAsset();
 void removeAsset();
 void showAssets();
 
@@ -23,13 +24,14 @@ int main()
   {
     std::cout << "Choose option:" << '\n';
     std::cout << "1. Add asset" << '\n';
-    std::cout << "2. Remove asset" << '\n';
-    std::cout << "3. View assets" << '\n';
-    std::cout << "4. Add position" << '\n';
-    std::cout << "5. Modify position" << '\n';
-    std::cout << "6. Remove position" << '\n';
-    std::cout << "7. View positions" << '\n';
-    std::cout << "8. Exit" << '\n';
+    std::cout << "2. Modify asset" << '\n';
+    std::cout << "3. Remove asset" << '\n';
+    std::cout << "4. View assets" << '\n';
+    std::cout << "5. Add position" << '\n';
+    std::cout << "6. Modify position" << '\n';
+    std::cout << "7. Remove position" << '\n';
+    std::cout << "8. View positions" << '\n';
+    std::cout << "9. Exit" << '\n';
     std::cin >> option;
 
     switch (option)
@@ -39,30 +41,34 @@ int main()
       break;
 
     case 2:
-      removeAsset();
+      modifyAsset();
       break;
 
     case 3:
-      showAssets();
+      removeAsset();
       break;
 
     case 4:
-      addPosition();
+      showAssets();
       break;
 
     case 5:
-      modifyPosition();
+      addPosition();
       break;
 
     case 6:
-      removePosition();
+      modifyPosition();
       break;
 
     case 7:
-      showPositions();
+      removePosition();
       break;
 
     case 8:
+      showPositions();
+      break;
+
+    case 9:
       running = false;
       std::cout << "Bye" << '\n';
       break;
@@ -95,6 +101,11 @@ void addAsset()
   {
     std::cout << "Symbol already exists" << '\n';
   }
+}
+
+void modifyAsset()
+{
+  //
 }
 
 void removeAsset()

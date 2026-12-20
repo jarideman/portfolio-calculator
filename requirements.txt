@@ -18,4 +18,5 @@ Requirements:
 
 // TODO:
 check memory address pakken op plekken?
-bepalen of we obv ids gaan laten zien en delete?
+obv id laten zien & delete/updates uitvoeren
+optie om positions based on symbol show
