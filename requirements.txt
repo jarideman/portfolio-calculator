@@ -12,3 +12,10 @@ Requirements:
 - [ ] Totaal rendement berekenen
 - [ ] Portfolio verdeling in procenten berekenen
 - [ ] Export/import portfolio
+
+
+
+
+// TODO:
+check memory address pakken op plekken?
+bepalen of we obv ids gaan laten zien en delete?

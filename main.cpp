@@ -9,6 +9,11 @@ void addAsset();
 void removeAsset();
 void showAssets();
 
+void addPosition();
+void modifyPosition();
+void removePosition();
+void showPositions();
+
 int main()
 {
   bool running = true;
@@ -20,7 +25,11 @@ int main()
     std::cout << "1. Add asset" << '\n';
     std::cout << "2. Remove asset" << '\n';
     std::cout << "3. View assets" << '\n';
-    std::cout << "4. Exit" << '\n';
+    std::cout << "4. Add position" << '\n';
+    std::cout << "5. Modify position" << '\n';
+    std::cout << "6. Remove position" << '\n';
+    std::cout << "7. View positions" << '\n';
+    std::cout << "8. Exit" << '\n';
     std::cin >> option;
 
     switch (option)
@@ -38,6 +47,22 @@ int main()
       break;
 
     case 4:
+      addPosition();
+      break;
+
+    case 5:
+      modifyPosition();
+      break;
+
+    case 6:
+      removePosition();
+      break;
+
+    case 7:
+      showPositions();
+      break;
+
+    case 8:
       running = false;
       std::cout << "Bye" << '\n';
       break;
@@ -100,4 +125,24 @@ void showAssets()
     std::cout << asset.getId() << " - "
               << asset.getName() << '\n';
   }
+}
+
+void addPosition()
+{
+  //
+}
+
+void modifyPosition()
+{
+  //
+}
+
+void removePosition()
+{
+  //
+}
+
+void showPositions()
+{
+  //
 }
