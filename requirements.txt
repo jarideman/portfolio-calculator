@@ -14,9 +14,10 @@ Requirements:
 - [ ] Export/import portfolio
 
 
-
-
 // TODO:
 check memory address pakken op plekken?
 obv id laten zien & delete/updates uitvoeren
 optie om positions based on symbol show
+
+split menu in its own class?
+implement db connection?

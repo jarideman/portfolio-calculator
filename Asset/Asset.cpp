@@ -23,3 +23,7 @@ std::vector<int> Asset::getPositionIds()
 }
 
 // Setters
+void Asset::setName(std::string name)
+{
+  this->name = name;
+}

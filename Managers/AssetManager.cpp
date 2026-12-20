@@ -17,21 +17,39 @@ bool AssetManager::addAsset(std::string name)
   return true;
 }
 
-bool AssetManager::removeAsset(std::string name)
+bool AssetManager::modifyAsset(const int id, std::string name)
 {
-  for (const Asset &asset : assets)
+  if (symbolExists(name))
   {
-    if (asset.getName() == name)
-    {
-      positionManager.removeByAssetId(asset.getId());
-
-      // TODO: Create this function.
-
-      return true;
-    }
+    return false;
   }
 
-  return false;
+  std::optional<Asset> asset = findById(id);
+
+  if (!asset)
+  {
+    return false;
+  }
+
+  asset->setName(name);
+
+  return true;
+}
+
+bool AssetManager::removeAsset(const int id)
+{
+  std::optional<Asset> asset = findById(id);
+
+  if (!asset)
+  {
+    return false;
+  }
+
+  positionManager.removeByAssetId(asset->getId());
+
+  // TODO: Remove asset.
+
+  return true;
 }
 
 std::vector<Asset> AssetManager::getAll()
@@ -50,4 +68,17 @@ bool AssetManager::symbolExists(std::string name) const
   }
 
   return false;
+}
+
+std::optional<Asset> AssetManager::findById(const int id)
+{
+  for (const Asset &asset : assets)
+  {
+    if (asset.getId() == id)
+    {
+      return asset;
+    }
+  }
+
+  return std::nullopt;
 }

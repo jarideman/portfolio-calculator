@@ -20,4 +20,5 @@ public:
   std::vector<int> getPositionIds();
 
   // Setters
+  void setName(std::string name);
 };

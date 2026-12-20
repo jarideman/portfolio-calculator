@@ -99,32 +99,43 @@ void addAsset()
   }
   else
   {
-    std::cout << "Symbol already exists" << '\n';
+    std::cout << "Symbol name already exists" << '\n';
   }
 }
 
 void modifyAsset()
 {
-  //
-}
+  // validate input id.
 
-void removeAsset()
-{
   std::string symbol;
 
-  std::cout << "Enter symbol to remove: ";
+  std::cout << "Enter new symbol name: ";
   std::cin >> symbol;
 
   toUpper(symbol);
 
-  if (assetManager.removeAsset(symbol))
+  if (assetManager.modifyAsset(symbol)) // change to id based
+  {
+    std::cout << "Symbol updated" << '\n';
+
+    return;
+  }
+
+  std::cout << "Symbol name already exist" << '\n';
+}
+
+void removeAsset()
+{
+  // validate input id.
+
+  if (assetManager.removeAsset(symbol)) // change to id based
   {
     std::cout << "Symbol removed" << '\n';
 
     return;
   }
 
-  std::cout << "Symbol doesnt exist" << '\n';
+  std::cout << "Something went wrong" << '\n';
 }
 
 void showAssets()
