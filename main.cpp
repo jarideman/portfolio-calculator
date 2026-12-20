@@ -9,6 +9,11 @@ void addAsset();
 void removeAsset();
 void showAssets();
 
+void addPosition();
+void modifyPosition();
+void removePosition();
+void showPositions();
+
 int main()
 {
   bool running = true;
@@ -16,11 +21,15 @@ int main()
 
   do
   {
-    std::cout << "Choose option:" << std::endl;
-    std::cout << "1. Add asset" << std::endl;
-    std::cout << "2. Remove asset" << std::endl;
-    std::cout << "3. View assets" << std::endl;
-    std::cout << "4. Exit" << std::endl;
+    std::cout << "Choose option:" << '\n';
+    std::cout << "1. Add asset" << '\n';
+    std::cout << "2. Remove asset" << '\n';
+    std::cout << "3. View assets" << '\n';
+    std::cout << "4. Add position" << '\n';
+    std::cout << "5. Modify position" << '\n';
+    std::cout << "6. Remove position" << '\n';
+    std::cout << "7. View positions" << '\n';
+    std::cout << "8. Exit" << '\n';
     std::cin >> option;
 
     switch (option)
@@ -38,19 +47,32 @@ int main()
       break;
 
     case 4:
+      addPosition();
+      break;
+
+    case 5:
+      modifyPosition();
+      break;
+
+    case 6:
+      removePosition();
+      break;
+
+    case 7:
+      showPositions();
+      break;
+
+    case 8:
       running = false;
-      std::cout << "Bye" << std::endl;
+      std::cout << "Bye" << '\n';
       break;
 
     default:
-      std::cout << "Enter a valid option." << std::endl;
+      std::cout << "Enter a valid option." << '\n';
       break;
     }
 
-    showAssets();
-
-    std::cout << std::endl;
-
+    std::cout << '\n';
   } while (running);
 
   return 0;
@@ -67,11 +89,11 @@ void addAsset()
 
   if (assetManager.addAsset(symbol))
   {
-    std::cout << "Symbol added" << std::endl;
+    std::cout << "Symbol added" << '\n';
   }
   else
   {
-    std::cout << "Symbol already exists" << std::endl;
+    std::cout << "Symbol already exists" << '\n';
   }
 }
 
@@ -86,18 +108,41 @@ void removeAsset()
 
   if (assetManager.removeAsset(symbol))
   {
-    std::cout << "Symbol removed" << std::endl;
+    std::cout << "Symbol removed" << '\n';
 
     return;
   }
 
-  std::cout << "Symbol doesnt exist" << std::endl;
+  std::cout << "Symbol doesnt exist" << '\n';
 }
 
 void showAssets()
 {
-  // for (auto &[symbol, asset] : assets)
-  // {
-  //   std::cout << asset.name << std::endl;
-  // }
+  std::vector<Asset> assets = assetManager.getAll();
+
+  for (const Asset &asset : assets)
+  {
+    std::cout << asset.getId() << " - "
+              << asset.getName() << '\n';
+  }
+}
+
+void addPosition()
+{
+  //
+}
+
+void modifyPosition()
+{
+  //
+}
+
+void removePosition()
+{
+  //
+}
+
+void showPositions()
+{
+  //
 }

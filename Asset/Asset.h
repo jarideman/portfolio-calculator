@@ -6,15 +6,18 @@
 class Asset
 {
 private:
+  const int id;
   std::string name;
   std::vector<int> positionIds;
 
 public:
   // Constructor(s)
-  Asset(std::string name);
+  Asset(int id, std::string name);
 
   // Getters
+  int getId() const;
   std::string getName() const;
+  std::vector<int> getPositionIds();
 
   // Setters
 };

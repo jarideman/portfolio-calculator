@@ -1,5 +1,7 @@
 #include "AssetManager.h"
-#include "../Helpers/helpers.h"
+#include "PositionManager.h"
+
+PositionManager positionManager;
 
 bool AssetManager::addAsset(std::string name)
 {
@@ -8,15 +10,33 @@ bool AssetManager::addAsset(std::string name)
     return false;
   }
 
-  assets.emplace_back(name);
+  assets.emplace_back(nextId, name);
+
+  nextId++;
 
   return true;
 }
 
 bool AssetManager::removeAsset(std::string name)
 {
-  // TODO: Create this function
-  return true;
+  for (const Asset &asset : assets)
+  {
+    if (asset.getName() == name)
+    {
+      positionManager.removeByAssetId(asset.getId());
+
+      // TODO: Create this function.
+
+      return true;
+    }
+  }
+
+  return false;
+}
+
+std::vector<Asset> AssetManager::getAll()
+{
+  return assets;
 }
 
 bool AssetManager::symbolExists(std::string name) const

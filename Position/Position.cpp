@@ -1,7 +1,7 @@
 #include "Position.h"
 
 // Constructor(s)
-Position::Position(int assetId, double entryPrice, double volume, PositionTypeEnum type)
+Position::Position(int id, double entryPrice, double volume, PositionTypeEnum type, int assetId) : id(id)
 {
   this->assetId = assetId;
   this->entryPrice = entryPrice;
