@@ -88,75 +88,74 @@ int main()
 
 void addAsset()
 {
-  std::string symbol;
+  std::string asset;
 
-  std::cout << "Enter symbol to add: ";
-  std::cin >> symbol;
+  std::cout << "Enter asset to add: ";
+  std::cin >> asset;
 
-  toUpper(symbol);
+  toUpper(asset);
 
-  if (assetManager.addAsset({.name = symbol}))
+  if (assetManager.addAsset({.name = asset}))
   {
-    std::cout << "Symbol added" << '\n';
+    std::cout << "Asset added" << '\n';
+    return;
   }
-  else
-  {
-    std::cout << "Symbol name already exists" << '\n';
-  }
+
+  std::cout << "Asset name already exists" << '\n';
 }
 
 void modifyAsset()
 {
-  int symbolId;
+  int assetId;
 
-  std::cout << "Enter symbol id to change: ";
-  std::cin >> symbolId;
+  std::cout << "Enter asset id to change: ";
+  std::cin >> assetId;
 
-  std::optional<Asset> asset = assetManager.findById(symbolId);
+  std::optional<Asset> asset = assetManager.findById(assetId);
 
   if (!asset)
   {
-    std::cout << "Symbol does not exists" << '\n';
+    std::cout << "Asset does not exists" << '\n';
 
     return;
   }
 
-  std::string symbol;
+  std::string assetName;
 
-  std::cout << "Enter new symbol name: ";
-  std::cin >> symbol;
+  std::cout << "Enter new asset name: ";
+  std::cin >> assetName;
 
-  toUpper(symbol);
+  toUpper(assetName);
 
-  if (assetManager.modifyAsset(symbolId, {.name = symbol}))
+  if (assetManager.modifyAsset(assetId, {.name = assetName}))
   {
-    std::cout << "Symbol updated" << '\n';
+    std::cout << "Asset updated" << '\n';
 
     return;
   }
 
-  std::cout << "Symbol name already exist" << '\n';
+  std::cout << "Asset name already exist" << '\n';
 }
 
 void removeAsset()
 {
-  int symbolId;
+  int assetId;
 
-  std::cout << "Enter symbol id to change: ";
-  std::cin >> symbolId;
+  std::cout << "Enter asset id to change: ";
+  std::cin >> assetId;
 
-  std::optional<Asset> asset = assetManager.findById(symbolId);
+  std::optional<Asset> asset = assetManager.findById(assetId);
 
   if (!asset)
   {
-    std::cout << "Symbol does not exists" << '\n';
+    std::cout << "Asset does not exists" << '\n';
 
     return;
   }
 
-  if (assetManager.removeAsset(symbolId))
+  if (assetManager.removeAsset(assetId))
   {
-    std::cout << "Symbol removed" << '\n';
+    std::cout << "Asset removed" << '\n';
 
     return;
   }
@@ -179,16 +178,16 @@ void addPosition()
 {
   showAssets();
 
-  int symbolId;
+  int assetId;
 
-  std::cout << "Enter a symbol id: ";
-  std::cin >> symbolId;
+  std::cout << "Enter a asset id: ";
+  std::cin >> assetId;
 
-  std::optional<Asset> asset = assetManager.findById(symbolId);
+  std::optional<Asset> asset = assetManager.findById(assetId);
 
   if (!asset)
   {
-    std::cout << "Symbol does not exists" << '\n';
+    std::cout << "Asset does not exists" << '\n';
 
     return;
   }

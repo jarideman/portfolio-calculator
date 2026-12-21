@@ -19,6 +19,6 @@ public:
 
   std::vector<Asset> getAll();
 
-  bool symbolExists(std::string name) const;
+  bool assetExists(std::string name) const;
   std::optional<Asset> findById(const int id);
 };

@@ -3,7 +3,7 @@
 
 bool AssetManager::addAsset(CreateAsset createAsset)
 {
-  if (symbolExists(createAsset.name))
+  if (assetExists(createAsset.name))
   {
     return false;
   }
@@ -28,7 +28,7 @@ bool AssetManager::modifyAsset(const int id, UpdateAsset updateAsset)
   {
     const std::string newName = *updateAsset.name;
 
-    if (symbolExists(newName))
+    if (assetExists(newName))
     {
       return false;
     }
@@ -63,7 +63,7 @@ std::vector<Asset> AssetManager::getAll()
   return assets;
 }
 
-bool AssetManager::symbolExists(std::string name) const
+bool AssetManager::assetExists(std::string name) const
 {
   for (const Asset &asset : assets)
   {
