@@ -224,10 +224,6 @@ void addPosition()
     break;
   }
 
-  int assetId;
-  std::cout << "Enter assetId: ";
-  std::cin >> assetId;
-
   positionManager.addPosition({.entryPrice = entryPrice, .volume = volume, .type = type, .assetId = assetId});
 }
 
