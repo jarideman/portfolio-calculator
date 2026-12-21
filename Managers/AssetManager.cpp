@@ -1,8 +1,6 @@
 #include "AssetManager.h"
 #include "PositionManager.h"
 
-PositionManager positionManager;
-
 bool AssetManager::addAsset(CreateAsset createAsset)
 {
   if (symbolExists(createAsset.name))
@@ -51,9 +49,12 @@ bool AssetManager::removeAsset(const int id)
     return false;
   }
 
+  PositionManager positionManager;
+
   positionManager.removeByAssetId(asset->getId());
 
-  std::erase(assets, asset);
+  std::erase_if(assets, [id](Asset asset)
+                { return asset.getId() == id; });
 
   return true;
 }

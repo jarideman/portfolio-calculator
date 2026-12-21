@@ -1,12 +1,12 @@
 #include "Position.h"
 
 // Constructor(s)
-Position::Position(int id, double entryPrice, double volume, PositionTypeEnum type, int assetId) : id(id)
+Position::Position(int id, CreatePosition createPosition) : id(id)
 {
-  this->assetId = assetId;
-  this->entryPrice = entryPrice;
-  this->volume = volume;
-  this->type = type;
+  this->assetId = createPosition.assetId;
+  this->entryPrice = createPosition.entryPrice;
+  this->volume = createPosition.volume;
+  this->type = createPosition.type;
 }
 
 // Getters

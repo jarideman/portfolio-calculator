@@ -1,10 +1,10 @@
 #include "PositionManager.h"
 #include "AssetManager.h"
 
-AssetManager assetManager;
-
 bool PositionManager::addPosition(CreatePosition createPosition)
 {
+  AssetManager assetManager;
+
   std::optional<Asset> asset = assetManager.findById(createPosition.assetId);
 
   if (!asset)
@@ -46,6 +46,8 @@ bool PositionManager::modifyPosition(const int id, UpdatePosition updatePosition
 
   if (updatePosition.assetId)
   {
+    AssetManager assetManager;
+
     std::optional<Asset> asset = assetManager.findById(id);
 
     if (!asset)

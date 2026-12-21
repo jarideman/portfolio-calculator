@@ -95,7 +95,7 @@ void addAsset()
 
   toUpper(symbol);
 
-  if (assetManager.addAsset(symbol))
+  if (assetManager.addAsset({.name = symbol}))
   {
     std::cout << "Symbol added" << '\n';
   }
@@ -128,7 +128,7 @@ void modifyAsset()
 
   toUpper(symbol);
 
-  if (assetManager.modifyAsset(symbolId, symbol))
+  if (assetManager.modifyAsset(symbolId, {.name = symbol}))
   {
     std::cout << "Symbol updated" << '\n';
 
@@ -193,7 +193,43 @@ void addPosition()
     return;
   }
 
-  positionManager.addPosition();
+  double entryPrice;
+  std::cout << "Enter entry price: ";
+  std::cin >> entryPrice;
+
+  double volume;
+  std::cout << "Enter volume: ";
+  std::cin >> volume;
+
+  int typeChoice;
+  std::cout << "Enter type: " << '\n';
+  std::cout << "1. Buy" << '\n';
+  std::cout << "2. sell" << '\n';
+
+  std::cin >> typeChoice;
+
+  // check optimize this + make loop
+  PositionTypeEnum type;
+  switch (typeChoice)
+  {
+  case 1:
+    type = BUY;
+    break;
+
+  case 2:
+    type = SELL;
+    break;
+
+  default:
+    std::cout << "Enter valid type" << '\n';
+    break;
+  }
+
+  int assetId;
+  std::cout << "Enter assetId: ";
+  std::cin >> assetId;
+
+  positionManager.addPosition({.entryPrice = entryPrice, .volume = volume, .type = type, .assetId = assetId});
 }
 
 void modifyPosition()
