@@ -21,6 +21,7 @@ public:
 
   // Getters
   double getEntryPrice() const;
+  int getAssetId() const;
 
   // Setters
 };

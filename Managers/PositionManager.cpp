@@ -2,7 +2,8 @@
 
 bool PositionManager::removeByAssetId(const int assetId)
 {
-  // TODO: Create this function.
+  std::erase_if(positions, [assetId](Position position)
+                { return position.getAssetId() == assetId; });
 
   return true;
 }

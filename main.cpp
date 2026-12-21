@@ -20,6 +20,9 @@ int main()
   bool running = true;
   int option;
 
+  std::cout << "__cplusplus: " << __cplusplus << '\n';
+  std::cout << "_MSVC_LANG: " << _MSVC_LANG << '\n';
+
   do
   {
     std::cout << "Choose option:" << '\n';
@@ -105,7 +108,19 @@ void addAsset()
 
 void modifyAsset()
 {
-  // validate input id.
+  int symbolId;
+
+  std::cout << "Enter symbol id to change: ";
+  std::cin >> symbolId;
+
+  std::optional<Asset> asset = assetManager.findById(symbolId);
+
+  if (!asset)
+  {
+    std::cout << "Symbol does not exists" << '\n';
+
+    return;
+  }
 
   std::string symbol;
 
@@ -114,7 +129,7 @@ void modifyAsset()
 
   toUpper(symbol);
 
-  if (assetManager.modifyAsset(symbol)) // change to id based
+  if (assetManager.modifyAsset(symbolId, symbol))
   {
     std::cout << "Symbol updated" << '\n';
 
@@ -126,9 +141,21 @@ void modifyAsset()
 
 void removeAsset()
 {
-  // validate input id.
+  int symbolId;
 
-  if (assetManager.removeAsset(symbol)) // change to id based
+  std::cout << "Enter symbol id to change: ";
+  std::cin >> symbolId;
+
+  std::optional<Asset> asset = assetManager.findById(symbolId);
+
+  if (!asset)
+  {
+    std::cout << "Symbol does not exists" << '\n';
+
+    return;
+  }
+
+  if (assetManager.removeAsset(symbolId))
   {
     std::cout << "Symbol removed" << '\n';
 

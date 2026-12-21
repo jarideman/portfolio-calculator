@@ -15,4 +15,9 @@ double Position::getEntryPrice() const
   return entryPrice;
 }
 
+int Position::getAssetId() const
+{
+  return assetId;
+}
+
 // Setters

@@ -11,5 +11,5 @@ private:
   int nextId = 1;
 
 public:
-  bool PositionManager::removeByAssetId(const int assetId);
+  bool removeByAssetId(const int assetId);
 };

@@ -47,7 +47,7 @@ bool AssetManager::removeAsset(const int id)
 
   positionManager.removeByAssetId(asset->getId());
 
-  // TODO: Remove asset.
+  std::erase(assets, asset);
 
   return true;
 }
