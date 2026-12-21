@@ -12,7 +12,6 @@ bool PositionManager::addPosition(CreatePosition createPosition)
     return false;
   }
 
-  // check this shit works
   positions.emplace_back(nextId, createPosition);
 
   nextId++;
@@ -63,6 +62,9 @@ bool PositionManager::modifyPosition(const int id, UpdatePosition updatePosition
 
 bool PositionManager::removePosition(const int id)
 {
+  std::erase_if(positions, [id](Position position)
+                { return position.getId() == id; });
+
   return true;
 }
 

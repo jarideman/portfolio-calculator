@@ -8,7 +8,6 @@ bool AssetManager::addAsset(CreateAsset createAsset)
     return false;
   }
 
-  // check this shit works
   assets.emplace_back(nextId, createAsset);
 
   nextId++;
