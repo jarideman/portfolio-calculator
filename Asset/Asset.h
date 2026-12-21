@@ -1,8 +1,5 @@
 #pragma once
 
-#include <string>
-#include <vector>
-
 class Asset
 {
 private:
@@ -21,4 +18,14 @@ public:
 
   // Setters
   void setName(std::string name);
+};
+
+struct CreateAsset
+{
+  std::string name;
+};
+
+struct UpdateAsset
+{
+  std::optional<std::string> name;
 };

@@ -1,7 +1,6 @@
 #pragma once
 
 #include <vector>
-#include <algorithm>
 #include <string>
 #include <optional>
 
@@ -14,8 +13,8 @@ private:
   int nextId = 1;
 
 public:
-  bool addAsset(std::string name);
-  bool modifyAsset(const int id, std::string name);
+  bool addAsset(CreateAsset createAsset);
+  bool modifyAsset(const int id, UpdateAsset updateAsset);
   bool removeAsset(const int id);
 
   std::vector<Asset> getAll();

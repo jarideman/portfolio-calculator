@@ -10,6 +10,11 @@ Position::Position(int id, double entryPrice, double volume, PositionTypeEnum ty
 }
 
 // Getters
+int Position::getId() const
+{
+  return id;
+}
+
 double Position::getEntryPrice() const
 {
   return entryPrice;

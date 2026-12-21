@@ -3,35 +3,41 @@
 
 PositionManager positionManager;
 
-bool AssetManager::addAsset(std::string name)
+bool AssetManager::addAsset(CreateAsset createAsset)
 {
-  if (symbolExists(name))
+  if (symbolExists(createAsset.name))
   {
     return false;
   }
 
-  assets.emplace_back(nextId, name);
+  // check this shit works
+  assets.emplace_back(nextId, createAsset);
 
   nextId++;
 
   return true;
 }
 
-bool AssetManager::modifyAsset(const int id, std::string name)
+bool AssetManager::modifyAsset(const int id, UpdateAsset updateAsset)
 {
-  if (symbolExists(name))
+  if (updateAsset.name)
   {
-    return false;
+    const std::string newName = *updateAsset.name;
+
+    std::optional<Asset> asset = findById(id);
+
+    if (!asset)
+    {
+      return false;
+    }
+
+    if (symbolExists(newName))
+    {
+      return false;
+    }
+
+    asset->setName(newName);
   }
-
-  std::optional<Asset> asset = findById(id);
-
-  if (!asset)
-  {
-    return false;
-  }
-
-  asset->setName(name);
 
   return true;
 }

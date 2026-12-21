@@ -1,9 +1,11 @@
 #include <iostream>
 #include <string>
 #include "Managers/AssetManager.h"
+#include "Managers/PositionManager.h"
 #include "Helpers/helpers.h"
 
 AssetManager assetManager;
+PositionManager positionManager;
 
 void addAsset();
 void modifyAsset();
@@ -19,9 +21,6 @@ int main()
 {
   bool running = true;
   int option;
-
-  std::cout << "__cplusplus: " << __cplusplus << '\n';
-  std::cout << "_MSVC_LANG: " << _MSVC_LANG << '\n';
 
   do
   {
@@ -178,7 +177,23 @@ void showAssets()
 
 void addPosition()
 {
-  //
+  showAssets();
+
+  int symbolId;
+
+  std::cout << "Enter a symbol id: ";
+  std::cin >> symbolId;
+
+  std::optional<Asset> asset = assetManager.findById(symbolId);
+
+  if (!asset)
+  {
+    std::cout << "Symbol does not exists" << '\n';
+
+    return;
+  }
+
+  positionManager.addPosition();
 }
 
 void modifyPosition()
@@ -193,5 +208,10 @@ void removePosition()
 
 void showPositions()
 {
-  //
+  std::vector<Position> positions = positionManager.getAll();
+
+  for (const Position &position : positions)
+  {
+    std::cout << position.getId() << '\n';
+  }
 }
