@@ -20,16 +20,16 @@ bool AssetManager::addAsset(CreateAsset createAsset)
 
 bool AssetManager::modifyAsset(const int id, UpdateAsset updateAsset)
 {
+  std::optional<Asset> asset = findById(id);
+
+  if (!asset)
+  {
+    return false;
+  }
+
   if (updateAsset.name)
   {
     const std::string newName = *updateAsset.name;
-
-    std::optional<Asset> asset = findById(id);
-
-    if (!asset)
-    {
-      return false;
-    }
 
     if (symbolExists(newName))
     {

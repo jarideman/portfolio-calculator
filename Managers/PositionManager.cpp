@@ -1,12 +1,61 @@
 #include "PositionManager.h"
+#include "AssetManager.h"
+
+AssetManager assetManager;
 
 bool PositionManager::addPosition(CreatePosition createPosition)
 {
+  std::optional<Asset> asset = assetManager.findById(createPosition.assetId);
+
+  if (!asset)
+  {
+    return false;
+  }
+
+  // check this shit works
+  positions.emplace_back(nextId, createPosition);
+
+  nextId++;
+
   return true;
 }
 
 bool PositionManager::modifyPosition(const int id, UpdatePosition updatePosition)
 {
+  std::optional<Position> position = findById(id);
+
+  if (!position)
+  {
+    return false;
+  }
+
+  if (updatePosition.entryPrice)
+  {
+    position->setEntryPrice(*updatePosition.entryPrice);
+  }
+
+  if (updatePosition.volume)
+  {
+    position->setVolume(*updatePosition.volume);
+  }
+
+  if (updatePosition.type)
+  {
+    position->setType(*updatePosition.type);
+  }
+
+  if (updatePosition.assetId)
+  {
+    std::optional<Asset> asset = assetManager.findById(id);
+
+    if (!asset)
+    {
+      return false;
+    }
+
+    position->setAssetId(*updatePosition.assetId);
+  }
+
   return true;
 }
 
@@ -26,4 +75,17 @@ bool PositionManager::removeByAssetId(const int assetId)
                 { return position.getAssetId() == assetId; });
 
   return true;
+}
+
+std::optional<Position> PositionManager::findById(const int id)
+{
+  for (const Position &position : positions)
+  {
+    if (position.getId() == id)
+    {
+      return position;
+    }
+  }
+
+  return std::nullopt;
 }

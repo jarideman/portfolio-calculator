@@ -26,3 +26,22 @@ int Position::getAssetId() const
 }
 
 // Setters
+void Position::setEntryPrice(double entryPrice)
+{
+  this->entryPrice = entryPrice;
+}
+
+void Position::setVolume(double volume)
+{
+  this->volume = volume;
+}
+
+void Position::setType(PositionTypeEnum type)
+{
+  this->type = type;
+}
+
+void Position::setAssetId(int assetId)
+{
+  this->assetId = assetId;
+}

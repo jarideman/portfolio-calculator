@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+
 enum PositionTypeEnum
 {
   BUY,
@@ -25,6 +27,10 @@ public:
   int getAssetId() const;
 
   // Setters
+  void setEntryPrice(double entryPrice);
+  void setVolume(double volume);
+  void setType(PositionTypeEnum type);
+  void setAssetId(int assetId);
 };
 
 struct CreatePosition

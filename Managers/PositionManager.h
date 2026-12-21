@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <optional>
 
 #include "../Position/Position.h"
 
@@ -18,4 +19,5 @@ public:
   std::vector<Position> getAll();
 
   bool removeByAssetId(const int assetId);
+  std::optional<Position> findById(const int id);
 };

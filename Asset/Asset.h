@@ -1,5 +1,9 @@
 #pragma once
 
+#include <string>
+#include <optional>
+#include <vector>
+
 class Asset
 {
 private:

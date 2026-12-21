@@ -17,6 +17,11 @@ Requirements:
 // TODO:
 check memory address pakken op plekken?
 optie om positions based on symbol show
+
 move std::cout << "Enter a symbol id: "; logic to generic function?
+
 split menu in its own class?
 implement db connection?
+
+
+check geen loop managers nu
