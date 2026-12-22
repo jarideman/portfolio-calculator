@@ -1,37 +1,59 @@
 #include "AssetManager.h"
 #include "PositionManager.h"
 
-PositionManager positionManager;
-
-bool AssetManager::addAsset(std::string name)
+bool AssetManager::addAsset(CreateAsset createAsset)
 {
-  if (symbolExists(name))
+  if (assetExists(createAsset.name))
   {
     return false;
   }
 
-  assets.emplace_back(nextId, name);
+  assets.emplace_back(nextId, createAsset);
 
   nextId++;
 
   return true;
 }
 
-bool AssetManager::removeAsset(std::string name)
+bool AssetManager::modifyAsset(const int id, UpdateAsset updateAsset)
 {
-  for (const Asset &asset : assets)
+  if (!assetExists(id))
   {
-    if (asset.getName() == name)
-    {
-      positionManager.removeByAssetId(asset.getId());
-
-      // TODO: Create this function.
-
-      return true;
-    }
+    return false;
   }
 
-  return false;
+  Asset asset = findById(id);
+
+  if (updateAsset.name)
+  {
+    const std::string newName = *updateAsset.name;
+
+    if (assetExists(newName))
+    {
+      return false;
+    }
+
+    asset.setName(newName);
+  }
+
+  return true;
+}
+
+bool AssetManager::removeAsset(const int id)
+{
+  if (!assetExists(id))
+  {
+    return false;
+  }
+
+  PositionManager positionManager;
+
+  positionManager.removeByAssetId(id);
+
+  std::erase_if(assets, [id](Asset asset)
+                { return asset.getId() == id; });
+
+  return true;
 }
 
 std::vector<Asset> AssetManager::getAll()
@@ -39,7 +61,8 @@ std::vector<Asset> AssetManager::getAll()
   return assets;
 }
 
-bool AssetManager::symbolExists(std::string name) const
+// overload deze function obv id.
+bool AssetManager::assetExists(std::string name) const
 {
   for (const Asset &asset : assets)
   {
@@ -50,4 +73,28 @@ bool AssetManager::symbolExists(std::string name) const
   }
 
   return false;
+}
+
+bool AssetManager::assetExists(int id) const
+{
+  for (const Asset &asset : assets)
+  {
+    if (asset.getId() == id)
+    {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+Asset AssetManager::findById(const int id)
+{
+  for (const Asset &asset : assets)
+  {
+    if (asset.getId() == id)
+    {
+      return asset;
+    }
+  }
 }

@@ -11,5 +11,13 @@ private:
   int nextId = 1;
 
 public:
-  bool PositionManager::removeByAssetId(const int assetId);
+  bool addPosition(CreatePosition createPosition);
+  bool modifyPosition(const int id, UpdatePosition updatePosition);
+  bool removePosition(const int id);
+
+  std::vector<Position> getAll();
+
+  bool removeByAssetId(const int assetId);
+  bool positionExists(const int id);
+  Position findById(const int id);
 };

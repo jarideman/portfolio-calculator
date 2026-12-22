@@ -1,9 +1,9 @@
 #include "Asset.h"
 
 // Constructor(s)
-Asset::Asset(int id, std::string name) : id(id)
+Asset::Asset(int id, CreateAsset createAsset) : id(id)
 {
-  this->name = name;
+  this->name = createAsset.name;
 }
 
 // Getters
@@ -23,3 +23,7 @@ std::vector<int> Asset::getPositionIds()
 }
 
 // Setters
+void Asset::setName(std::string name)
+{
+  this->name = name;
+}

@@ -12,10 +12,13 @@ private:
   int nextId = 1;
 
 public:
-  bool addAsset(std::string name);
-  bool removeAsset(std::string name);
+  bool addAsset(CreateAsset createAsset);
+  bool modifyAsset(const int id, UpdateAsset updateAsset);
+  bool removeAsset(const int id);
 
   std::vector<Asset> getAll();
 
-  bool symbolExists(std::string name) const;
+  bool assetExists(std::string name) const;
+  bool assetExists(int id) const;
+  Asset findById(const int id);
 };

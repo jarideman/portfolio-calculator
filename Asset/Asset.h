@@ -1,18 +1,29 @@
 #pragma once
 
 #include <string>
+#include <optional>
 #include <vector>
+
+struct CreateAsset
+{
+  std::string name;
+};
+
+struct UpdateAsset
+{
+  std::optional<std::string> name;
+};
 
 class Asset
 {
 private:
-  const int id;
+  int id;
   std::string name;
   std::vector<int> positionIds;
 
 public:
   // Constructor(s)
-  Asset(int id, std::string name);
+  Asset(int id, CreateAsset createAsset);
 
   // Getters
   int getId() const;
@@ -20,4 +31,5 @@ public:
   std::vector<int> getPositionIds();
 
   // Setters
+  void setName(std::string name);
 };

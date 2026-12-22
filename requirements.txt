@@ -2,7 +2,7 @@ Omschrijving: Een C++ applicatie waarmee gebruikers hun portfolio kunnen beheren
 
 Requirements:
 - [x] Assets toevoegen
-- [ ] Assets verwijderen
+- [x] Assets verwijderen
 - [ ] Assetnaam, aankoopprijs en huidige prijs invoeren
 - [ ] Hoeveelheid per asset invoeren
 - [ ] Huidige waarde per asset berekenen
@@ -14,8 +14,11 @@ Requirements:
 - [ ] Export/import portfolio
 
 
-
-
 // TODO:
+willen we hier alle data al formatten in de manager.getAll?
 check memory address pakken op plekken?
-bepalen of we obv ids gaan laten zien en delete?
+optie om positions based on asset name/id.
+beslissen hoe we omgaan met optional values bij update
+move std::cout << "Enter a asset id: "; logic to generic function?
+split menu in its own class?
+implement db connection?
