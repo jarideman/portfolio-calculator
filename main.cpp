@@ -315,6 +315,6 @@ void showPositions()
               << position.getEntryPrice() << " - "
               << position.getVolume() << " - "
               << position.getType() << " - "
-              << position.getAsset() << "\n";
+              << position.getAssetId() << "\n";
   }
 }

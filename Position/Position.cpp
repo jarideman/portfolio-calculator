@@ -30,11 +30,6 @@ PositionTypeEnum Position::getType() const
   return type;
 }
 
-Asset Position::getAsset() const
-{
-  return type;
-}
-
 int Position::getAssetId() const
 {
   return assetId;

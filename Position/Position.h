@@ -42,7 +42,6 @@ public:
   double getEntryPrice() const;
   double getVolume() const;
   PositionTypeEnum getType() const;
-  Asset getAsset() const;
   int getAssetId() const;
 
   // Setters
