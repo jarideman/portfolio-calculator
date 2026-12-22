@@ -66,7 +66,6 @@ bool PositionManager::removePosition(const int id)
 
 std::vector<Position> PositionManager::getAll()
 {
-  // willen we hier alle data al formatten?
   return positions;
 }
 
