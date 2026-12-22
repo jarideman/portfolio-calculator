@@ -20,5 +20,6 @@ public:
   std::vector<Asset> getAll();
 
   bool assetExists(std::string name) const;
-  std::optional<Asset> findById(const int id);
+  bool assetExists(int id) const;
+  Asset findById(const int id);
 };

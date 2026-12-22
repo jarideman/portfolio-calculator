@@ -5,9 +5,7 @@ bool PositionManager::addPosition(CreatePosition createPosition)
 {
   AssetManager assetManager;
 
-  std::optional<Asset> asset = assetManager.findById(createPosition.assetId);
-
-  if (!asset)
+  if (!assetManager.assetExists(createPosition.assetId))
   {
     return false;
   }
@@ -21,40 +19,38 @@ bool PositionManager::addPosition(CreatePosition createPosition)
 
 bool PositionManager::modifyPosition(const int id, UpdatePosition updatePosition)
 {
-  std::optional<Position> position = findById(id);
-
-  if (!position)
+  if (!positionExists(id))
   {
     return false;
   }
 
+  Position position = findById(id);
+
   if (updatePosition.entryPrice)
   {
-    position->setEntryPrice(*updatePosition.entryPrice);
+    position.setEntryPrice(*updatePosition.entryPrice);
   }
 
   if (updatePosition.volume)
   {
-    position->setVolume(*updatePosition.volume);
+    position.setVolume(*updatePosition.volume);
   }
 
   if (updatePosition.type)
   {
-    position->setType(*updatePosition.type);
+    position.setType(*updatePosition.type);
   }
 
   if (updatePosition.assetId)
   {
     AssetManager assetManager;
 
-    std::optional<Asset> asset = assetManager.findById(id);
-
-    if (!asset)
+    if (!assetManager.assetExists(*updatePosition.assetId))
     {
       return false;
     }
 
-    position->setAssetId(*updatePosition.assetId);
+    position.setAssetId(*updatePosition.assetId);
   }
 
   return true;
@@ -70,6 +66,7 @@ bool PositionManager::removePosition(const int id)
 
 std::vector<Position> PositionManager::getAll()
 {
+  // willen we hier alle data al formatten?
   return positions;
 }
 
@@ -81,7 +78,20 @@ bool PositionManager::removeByAssetId(const int assetId)
   return true;
 }
 
-std::optional<Position> PositionManager::findById(const int id)
+bool PositionManager::positionExists(const int id)
+{
+  for (const Position &position : positions)
+  {
+    if (position.getId() == id)
+    {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+Position PositionManager::findById(const int id)
 {
   for (const Position &position : positions)
   {
@@ -90,6 +100,4 @@ std::optional<Position> PositionManager::findById(const int id)
       return position;
     }
   }
-
-  return std::nullopt;
 }

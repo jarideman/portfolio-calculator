@@ -19,5 +19,6 @@ public:
   std::vector<Position> getAll();
 
   bool removeByAssetId(const int assetId);
-  std::optional<Position> findById(const int id);
+  bool positionExists(const int id);
+  Position findById(const int id);
 };

@@ -17,12 +17,12 @@ bool AssetManager::addAsset(CreateAsset createAsset)
 
 bool AssetManager::modifyAsset(const int id, UpdateAsset updateAsset)
 {
-  std::optional<Asset> asset = findById(id);
-
-  if (!asset)
+  if (!assetExists(id))
   {
     return false;
   }
+
+  Asset asset = findById(id);
 
   if (updateAsset.name)
   {
@@ -33,7 +33,7 @@ bool AssetManager::modifyAsset(const int id, UpdateAsset updateAsset)
       return false;
     }
 
-    asset->setName(newName);
+    asset.setName(newName);
   }
 
   return true;
@@ -41,16 +41,14 @@ bool AssetManager::modifyAsset(const int id, UpdateAsset updateAsset)
 
 bool AssetManager::removeAsset(const int id)
 {
-  std::optional<Asset> asset = findById(id);
-
-  if (!asset)
+  if (!assetExists(id))
   {
     return false;
   }
 
   PositionManager positionManager;
 
-  positionManager.removeByAssetId(asset->getId());
+  positionManager.removeByAssetId(id);
 
   std::erase_if(assets, [id](Asset asset)
                 { return asset.getId() == id; });
@@ -63,6 +61,7 @@ std::vector<Asset> AssetManager::getAll()
   return assets;
 }
 
+// overload deze function obv id.
 bool AssetManager::assetExists(std::string name) const
 {
   for (const Asset &asset : assets)
@@ -76,7 +75,20 @@ bool AssetManager::assetExists(std::string name) const
   return false;
 }
 
-std::optional<Asset> AssetManager::findById(const int id)
+bool AssetManager::assetExists(int id) const
+{
+  for (const Asset &asset : assets)
+  {
+    if (asset.getId() == id)
+    {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+Asset AssetManager::findById(const int id)
 {
   for (const Asset &asset : assets)
   {
@@ -85,6 +97,4 @@ std::optional<Asset> AssetManager::findById(const int id)
       return asset;
     }
   }
-
-  return std::nullopt;
 }

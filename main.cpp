@@ -111,9 +111,7 @@ void modifyAsset()
   std::cout << "Enter asset id to change: ";
   std::cin >> assetId;
 
-  std::optional<Asset> asset = assetManager.findById(assetId);
-
-  if (!asset)
+  if (!assetManager.assetExists(assetId))
   {
     std::cout << "Asset does not exists" << '\n';
 
@@ -127,26 +125,24 @@ void modifyAsset()
 
   toUpper(assetName);
 
-  if (assetManager.modifyAsset(assetId, {.name = assetName}))
+  if (!assetManager.modifyAsset(assetId, {.name = assetName}))
   {
-    std::cout << "Asset updated" << '\n';
+    std::cout << "Asset name already exist" << '\n';
 
     return;
   }
 
-  std::cout << "Asset name already exist" << '\n';
+  std::cout << "Asset updated" << '\n';
 }
 
 void removeAsset()
 {
   int assetId;
 
-  std::cout << "Enter asset id to change: ";
+  std::cout << "Enter asset id to remove: ";
   std::cin >> assetId;
 
-  std::optional<Asset> asset = assetManager.findById(assetId);
-
-  if (!asset)
+  if (!assetManager.assetExists(assetId))
   {
     std::cout << "Asset does not exists" << '\n';
 
@@ -183,9 +179,7 @@ void addPosition()
   std::cout << "Enter a asset id: ";
   std::cin >> assetId;
 
-  std::optional<Asset> asset = assetManager.findById(assetId);
-
-  if (!asset)
+  if (!assetManager.assetExists(assetId))
   {
     std::cout << "Asset does not exists" << '\n';
 
@@ -207,34 +201,108 @@ void addPosition()
 
   std::cin >> typeChoice;
 
-  // check optimize this + make loop
   PositionTypeEnum type;
-  switch (typeChoice)
+  do
   {
-  case 1:
-    type = BUY;
-    break;
+    switch (typeChoice)
+    {
+    case 1:
+      type = BUY;
+      break;
 
-  case 2:
-    type = SELL;
-    break;
+    case 2:
+      type = SELL;
+      break;
 
-  default:
-    std::cout << "Enter valid type" << '\n';
-    break;
-  }
+    default:
+      std::cout << "Enter valid type" << '\n';
+      break;
+    }
+  } while (type != 1 && type != 2);
 
   positionManager.addPosition({.entryPrice = entryPrice, .volume = volume, .type = type, .assetId = assetId});
 }
 
 void modifyPosition()
 {
-  //
+  int positionId;
+
+  std::cout << "Enter position id to change: ";
+  std::cin >> positionId;
+
+  if (!positionManager.positionExists(positionId))
+  {
+    std::cout << "Position does not exists" << '\n';
+
+    return;
+  }
+
+  showAssets();
+
+  int assetId;
+
+  std::cout << "Enter new asset id: ";
+  std::cin >> assetId;
+
+  if (!assetManager.assetExists(assetId))
+  {
+    std::cout << "Asset does not exists" << '\n';
+
+    return;
+  }
+
+  double entryPrice;
+  std::cout << "Enter new entry price: ";
+  std::cin >> entryPrice;
+
+  double volume;
+  std::cout << "Enter new volume: ";
+  std::cin >> volume;
+
+  int typeChoice;
+  std::cout << "Enter new type: " << '\n';
+  std::cout << "1. Buy" << '\n';
+  std::cout << "2. sell" << '\n';
+
+  std::cin >> typeChoice;
+
+  PositionTypeEnum type;
+  do
+  {
+    switch (typeChoice)
+    {
+    case 1:
+      type = BUY;
+      break;
+
+    case 2:
+      type = SELL;
+      break;
+
+    default:
+      std::cout << "Enter valid type" << '\n';
+      break;
+    }
+  } while (type != 1 && type != 2);
+
+  positionManager.modifyPosition(positionId, {.entryPrice = entryPrice, .volume = volume, .type = type, .assetId = assetId});
 }
 
 void removePosition()
 {
-  //
+  int positionId;
+
+  std::cout << "Enter position id to remove: ";
+  std::cin >> positionId;
+
+  if (!positionManager.positionExists(positionId))
+  {
+    std::cout << "Position does not exists" << '\n';
+
+    return;
+  }
+
+  positionManager.removePosition(positionId);
 }
 
 void showPositions()
@@ -243,6 +311,10 @@ void showPositions()
 
   for (const Position &position : positions)
   {
-    std::cout << position.getId() << '\n';
+    std::cout << position.getId() << " - "
+              << position.getEntryPrice() << " - "
+              << position.getVolume() << " - "
+              << position.getType() << " - "
+              << position.getAsset() << "\n";
   }
 }
