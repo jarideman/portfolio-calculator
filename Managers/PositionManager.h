@@ -4,6 +4,15 @@
 
 #include "../Position/Position.h"
 
+struct PositionSummary
+{
+  int id;
+  std::string assetName;
+  double entryPrice;
+  double volume;
+  PositionTypeEnum type;
+};
+
 class PositionManager
 {
 private:
@@ -15,7 +24,8 @@ public:
   bool modifyPosition(const int id, UpdatePosition updatePosition);
   bool removePosition(const int id);
 
-  std::vector<Position> getAll();
+  std::vector<PositionSummary> getAll();
+  std::vector<Position> getAll(int assetId);
 
   bool removeByAssetId(const int assetId);
   bool positionExists(const int id);

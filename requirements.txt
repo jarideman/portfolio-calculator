@@ -15,10 +15,8 @@ Requirements:
 
 
 // TODO:
-willen we hier alle data al formatten in de manager.getAll?
 check memory address pakken op plekken?
-optie om positions based on asset name/id.
 beslissen hoe we omgaan met optional values bij update
-move std::cout << "Enter a asset id: "; logic to generic function?
+
 split menu in its own class?
 implement db connection?
