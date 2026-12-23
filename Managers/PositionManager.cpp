@@ -69,9 +69,9 @@ std::vector<PositionSummary> PositionManager::getAll()
   AssetManager assetManager;
   std::vector<PositionSummary> result;
 
-  for (const auto &position : positions)
+  for (const Position &position : positions)
   {
-    auto asset = assetManager.findById(position.getAssetId());
+    Asset asset = assetManager.findById(position.getAssetId());
 
     result.push_back({position.getId(),
                       asset.getName(),

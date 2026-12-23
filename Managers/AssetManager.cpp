@@ -60,7 +60,7 @@ std::vector<AssetSummary> AssetManager::getAll()
 {
   std::vector<AssetSummary> result;
 
-  for (const auto &asset : assets)
+  for (const Asset &asset : assets)
   {
     result.push_back({asset.getId(),
                       asset.getName()});
