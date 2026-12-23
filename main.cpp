@@ -161,12 +161,12 @@ void removeAsset()
 
 void showAssets()
 {
-  std::vector<Asset> assets = assetManager.getAll();
-
-  for (const Asset &asset : assets)
+  for (const auto &asset : assetManager.getAll())
   {
-    std::cout << asset.getId() << " - "
-              << asset.getName() << '\n';
+    std::cout
+        << "Id: " << asset.id
+        << " | Asset: " << asset.name
+        << '\n';
   }
 }
 
@@ -307,14 +307,14 @@ void removePosition()
 
 void showPositions()
 {
-  std::vector<Position> positions = positionManager.getAll();
-
-  for (const Position &position : positions)
+  for (const auto &position : positionManager.getAll())
   {
-    std::cout << position.getId() << " - "
-              << position.getEntryPrice() << " - "
-              << position.getVolume() << " - "
-              << position.getType() << " - "
-              << position.getAssetId() << "\n";
+    std::cout
+        << "Id: " << position.id
+        << " | Asset: " << position.assetName
+        << " | Entry: " << position.entryPrice
+        << " | Volume: " << position.volume
+        << " | Type: " << position.type
+        << '\n';
   }
 }

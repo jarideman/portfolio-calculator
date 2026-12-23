@@ -64,9 +64,22 @@ bool PositionManager::removePosition(const int id)
   return true;
 }
 
-std::vector<Position> PositionManager::getAll()
+std::vector<PositionSummary> PositionManager::getAll()
 {
-  return positions;
+  AssetManager assetManager;
+  std::vector<PositionSummary> result;
+
+  for (const Position &position : positions)
+  {
+    Asset asset = assetManager.findById(position.getAssetId());
+
+    result.push_back({position.getId(),
+                      asset.getName(),
+                      position.getEntryPrice(),
+                      position.getVolume()});
+  }
+
+  return result;
 }
 
 bool PositionManager::removeByAssetId(const int assetId)

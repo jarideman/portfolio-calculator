@@ -5,6 +5,12 @@
 
 #include "../Asset/Asset.h"
 
+struct AssetSummary
+{
+  int id;
+  std::string name;
+};
+
 class AssetManager
 {
 private:
@@ -16,7 +22,7 @@ public:
   bool modifyAsset(const int id, UpdateAsset updateAsset);
   bool removeAsset(const int id);
 
-  std::vector<Asset> getAll();
+  std::vector<AssetSummary> getAll();
 
   bool assetExists(std::string name) const;
   bool assetExists(int id) const;

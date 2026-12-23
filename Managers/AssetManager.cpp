@@ -56,12 +56,19 @@ bool AssetManager::removeAsset(const int id)
   return true;
 }
 
-std::vector<Asset> AssetManager::getAll()
+std::vector<AssetSummary> AssetManager::getAll()
 {
-  return assets;
+  std::vector<AssetSummary> result;
+
+  for (const Asset &asset : assets)
+  {
+    result.push_back({asset.getId(),
+                      asset.getName()});
+  }
+
+  return result;
 }
 
-// overload deze function obv id.
 bool AssetManager::assetExists(std::string name) const
 {
   for (const Asset &asset : assets)
