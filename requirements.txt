@@ -16,10 +16,9 @@ Requirements:
 
 // TODO:
 Add asset current price
-Calculate portfolio worth
-
 retrieve & calcuate asset based
 show average buy price
+Calculate portfolio worth
 show profit/loss portfolio/asset
 show profit/loss portfolio/asset percentage based
 
